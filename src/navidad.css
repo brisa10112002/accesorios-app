@@ -1,0 +1,85 @@
+/* ============================================
+   Decoración navideña (temporal)
+   Para sacarla en enero:
+   1. Borrar este archivo
+   2. Borrar el @import de la línea 1 de styles.css
+   3. Borrar el bloque <!-- Navidad --> de app.html
+   ============================================ */
+
+/* Nieve */
+
+.nieve {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.nieve span {
+  position: absolute;
+  top: -20px;
+  color: #b9d7ea;
+  font-size: 1rem;
+  opacity: 0.8;
+  animation: caer 12s linear infinite;
+}
+
+.nieve span:nth-child(1)  { left: 5%;  animation-duration: 11s; animation-delay: 0s;  }
+.nieve span:nth-child(2)  { left: 14%; animation-duration: 14s; animation-delay: 3s;  font-size: 0.8rem; }
+.nieve span:nth-child(3)  { left: 23%; animation-duration: 10s; animation-delay: 6s;  }
+.nieve span:nth-child(4)  { left: 32%; animation-duration: 15s; animation-delay: 1s;  font-size: 1.3rem; }
+.nieve span:nth-child(5)  { left: 41%; animation-duration: 12s; animation-delay: 8s;  font-size: 0.7rem; }
+.nieve span:nth-child(6)  { left: 50%; animation-duration: 13s; animation-delay: 4s;  }
+.nieve span:nth-child(7)  { left: 59%; animation-duration: 11s; animation-delay: 9s;  font-size: 1.2rem; }
+.nieve span:nth-child(8)  { left: 68%; animation-duration: 16s; animation-delay: 2s;  font-size: 0.8rem; }
+.nieve span:nth-child(9)  { left: 77%; animation-duration: 12s; animation-delay: 7s;  }
+.nieve span:nth-child(10) { left: 86%; animation-duration: 14s; animation-delay: 5s;  font-size: 1.1rem; }
+.nieve span:nth-child(11) { left: 94%; animation-duration: 10s; animation-delay: 10s; font-size: 0.7rem; }
+.nieve span:nth-child(12) { left: 46%; animation-duration: 17s; animation-delay: 12s; font-size: 0.9rem; }
+
+@keyframes caer {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  50%  { transform: translate(25px, 55vh) rotate(180deg); }
+  100% { transform: translate(-15px, 110vh) rotate(360deg); }
+}
+
+/* Guirnalda de luces debajo del menú */
+
+nav::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 7px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #c0392b 2.5px, transparent 3px) 0 0 / 48px 7px repeat-x,
+    radial-gradient(circle, #1e8449 2.5px, transparent 3px) 16px 0 / 48px 7px repeat-x,
+    radial-gradient(circle, #d4ac0d 2.5px, transparent 3px) 32px 0 / 48px 7px repeat-x;
+  animation: titilar 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes titilar {
+  from { opacity: 1; }
+  to   { opacity: 0.45; }
+}
+
+/* Barra de avisos en rojo navideño */
+
+.avisos {
+  background-color: #8e1b1b;
+}
+
+/* Sin animaciones para quien las tenga desactivadas */
+
+@media (prefers-reduced-motion: reduce) {
+  .nieve {
+    display: none;
+  }
+
+  nav::after {
+    animation: none;
+  }
+}
